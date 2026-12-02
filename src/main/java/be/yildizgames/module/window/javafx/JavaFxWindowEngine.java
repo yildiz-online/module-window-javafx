@@ -20,7 +20,6 @@ import be.yildizgames.module.window.screen.Cursor;
 import be.yildizgames.module.window.RegisteredView;
 import be.yildizgames.module.window.screen.ScreenSize;
 import be.yildizgames.module.window.WindowThreadManager;
-import be.yildizgames.module.window.input.WindowInputListener;
 import be.yildizgames.module.window.javafx.widget.JavaFxWindowShell;
 import be.yildizgames.module.window.javafx.widget.JavaFxWindowShellFactory;
 import be.yildizgames.module.window.util.image.ImageResizeChecker;
