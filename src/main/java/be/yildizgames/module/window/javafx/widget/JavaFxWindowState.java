@@ -15,6 +15,7 @@ import be.yildizgames.module.window.widget.WindowShape;
 import be.yildizgames.module.window.widget.WindowState;
 import be.yildizgames.module.window.widget.WindowTextLine;
 import be.yildizgames.module.window.widget.WindowWidgetCreator;
+import be.yildizgames.module.window.widget.experimental.WindowWebview;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -63,6 +64,7 @@ class JavaFxWindowState extends BaseWidgetCreator implements WindowState {
     private final Map<String, JavaFxBorderLayout> borders = new HashMap<>();
     private final Map<String, YoutubeMediaPlayer> mediaPlayers = new HashMap<>();
     private final Map<String, JavaFxInputBox> inputBoxes = new HashMap<>();
+    private final Map<String, JavaFxWebView> webviews = new HashMap<>();
 
 
     JavaFxWindowState(Pane pane, WindowImageProvider imageProvider, JavaFxWindowShell shell, Scene scene) {
@@ -250,6 +252,19 @@ class JavaFxWindowState extends BaseWidgetCreator implements WindowState {
             if(item != null && item.getClass() == WebView.class) {
               //  result = new YoutubeMediaPlayer((WebView) item, shell, imageProvider);
              //   this.mediaPlayers.put(id, result);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public final Optional<WindowWebview> findWebView(String id) {
+        var result = this.webviews.get(id);
+        if(result == null) {
+            var item = this.pane.lookup(id);
+            if(item != null && item.getClass() == WebView.class) {
+                result = new JavaFxWebView((WebView) item);
+                this.webviews.put(id, result);
             }
         }
         return Optional.empty();

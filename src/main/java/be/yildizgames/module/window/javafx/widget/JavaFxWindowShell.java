@@ -15,26 +15,17 @@
 
 package be.yildizgames.module.window.javafx.widget;
 
+import be.yildizgames.common.input.KeyboardListener;
 import be.yildizgames.module.coordinates.Coordinates;
 import be.yildizgames.module.coordinates.FullCoordinates;
 import be.yildizgames.module.coordinates.Position;
 import be.yildizgames.module.coordinates.Size;
 import be.yildizgames.module.window.audio.AudioEffect;
-import be.yildizgames.module.window.input.KeyboardListener;
 import be.yildizgames.module.window.javafx.audio.JavaFxAudioEffect;
 import be.yildizgames.module.window.javafx.input.JavaFxMapperKeyPressed;
 import be.yildizgames.module.window.javafx.input.JavaFxMapperKeyReleased;
 import be.yildizgames.module.window.screen.ScreenSize;
-import be.yildizgames.module.window.widget.DirectoryChooser;
-import be.yildizgames.module.window.widget.OnMinimize;
-import be.yildizgames.module.window.widget.WindowAlert;
-import be.yildizgames.module.window.widget.WindowFileChooser;
-import be.yildizgames.module.window.widget.WindowFont;
-import be.yildizgames.module.window.widget.WindowImageProvider;
-import be.yildizgames.module.window.widget.WindowNotification;
-import be.yildizgames.module.window.widget.WindowShell;
-import be.yildizgames.module.window.widget.WindowShellOptions;
-import be.yildizgames.module.window.widget.WindowState;
+import be.yildizgames.module.window.widget.*;
 import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.fxml.FXMLLoader;
@@ -48,7 +39,9 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-import java.awt.*;
+import java.awt.MouseInfo;
+import java.awt.Point;
+import java.awt.Robot;
 import java.awt.event.InputEvent;
 import java.io.IOException;
 import java.nio.file.Files;

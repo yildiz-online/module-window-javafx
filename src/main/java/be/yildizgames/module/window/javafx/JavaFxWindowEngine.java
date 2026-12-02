@@ -125,12 +125,6 @@ public class JavaFxWindowEngine implements BaseWindowEngine {
     }
 
     @Override
-    public final JavaFxWindowEngine registerInput(WindowInputListener listener) {
-        //FIXME IMPLEMENT!
-        return this;
-    }
-
-    @Override
     public final Cursor createCursor(Cursor cursor) {
         if (currentCursor == null) {
             currentCursor = cursor;

@@ -12,13 +12,13 @@
 
 package be.yildizgames.module.window.javafx.widget.experimental;
 
+import be.yildizgames.common.input.KeyboardInput;
+import be.yildizgames.common.input.KeyboardListener;
 import be.yildizgames.module.color.Color;
 import be.yildizgames.module.coordinates.Coordinates;
 import be.yildizgames.module.coordinates.FullCoordinates;
 import be.yildizgames.module.coordinates.Position;
 import be.yildizgames.module.coordinates.Size;
-import be.yildizgames.module.window.input.Key;
-import be.yildizgames.module.window.input.KeyboardListener;
 import be.yildizgames.module.window.widget.WindowImageProvider;
 import be.yildizgames.module.window.widget.animation.AnimationBehavior;
 import be.yildizgames.module.window.widget.experimental.KeyboardLayoutKey;
@@ -58,7 +58,7 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
 
     private KeyboardLayout layout;
 
-    private final Map<Key, Button> keys = new HashMap<>();
+    private final Map<KeyboardInput, Button> keys = new HashMap<>();
     private final WindowImageProvider imageProvider;
     private final Pane pane;
 
@@ -90,11 +90,11 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
 
 
         // non-regular buttons (don't respond to Shift)
-        final Button escape = createNonshiftableButton("Esc", Key.ESC, modifiers);
-        final Button backspace = createNonshiftableButton("Backspace", Key.BACK_SPACE, modifiers);
-        final Button delete = createNonshiftableButton("Del", Key.DELETE, modifiers);
-        final Button enter = createNonshiftableButton("Enter", Key.ENTER, modifiers);
-        final Button tab = createNonshiftableButton("Tab", Key.TAB, modifiers);
+        final Button escape = createNonshiftableButton("Esc", KeyboardInput.ESC, modifiers);
+        final Button backspace = createNonshiftableButton("Backspace", KeyboardInput.BACK_SPACE, modifiers);
+        final Button delete = createNonshiftableButton("Del", KeyboardInput.DELETE, modifiers);
+        final Button enter = createNonshiftableButton("Enter", KeyboardInput.ENTER, modifiers);
+        final Button tab = createNonshiftableButton("Tab", KeyboardInput.TAB, modifiers);
 
         this.setLayout(layout);
     }
@@ -131,12 +131,12 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
         return button;
     }
 
-    private Button createNonshiftableButton(final String text, final Key code, final Modifiers modifiers) {
+    private Button createNonshiftableButton(final String text, final KeyboardInput code, final Modifiers modifiers) {
         StringProperty textProperty = new SimpleStringProperty(text);
         return createButton(textProperty, code, modifiers);
     }
 
-    private Button createButton(final ObservableStringValue text, final Key code, final Modifiers modifiers) {
+    private Button createButton(final ObservableStringValue text, final KeyboardInput code, final Modifiers modifiers) {
         final Button button = new Button();
         button.textProperty().bind(text);
         button.setFocusTraversable(false);
@@ -144,8 +144,8 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
             final String character;
             if (text.get().length() == 1) {
                 character = text.get();
-                listenerList.forEach(l -> l.keyPressed(character.charAt(0)));
-                listenerList.forEach(l -> l.keyReleased(character.charAt(0)));
+                listenerList.forEach(l -> l.keyPressed(KeyboardInput.fromChar(character.charAt(0))));
+                listenerList.forEach(l -> l.keyReleased(KeyboardInput.fromChar(character.charAt(0))));
             }
 
             modifiers.releaseKeys();
@@ -155,10 +155,10 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
     }
 
     @Override
-    public final VirtualKeyboard setSize(Key key, int width, int height) {
+    public final VirtualKeyboard setSize(KeyboardInput key, int width, int height) {
         this.keys.get(key).setMinSize(width, height);
         this.keys.get(key).setMaxSize(width, height);
-        if(key != Key.SPACE) {
+        if(key != KeyboardInput.SPACE) {
             this.keyWidth = width;
             this.keyHeight = height;
             this.updateLayout();
@@ -284,7 +284,7 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
     }
 
     @Override
-    public final VirtualKeyboard setImage(Key key, String image) {
+    public final VirtualKeyboard setImage(KeyboardInput key, String image) {
         var myBI = new BackgroundImage(
                 new Image(this.imageProvider.getImage(image)),
                 BackgroundRepeat.SPACE, BackgroundRepeat.SPACE, BackgroundPosition.CENTER,
@@ -294,7 +294,7 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
     }
 
     @Override
-    public VirtualKeyboard setColor(Key key, Color color) {
+    public VirtualKeyboard setColor(KeyboardInput key, Color color) {
         this.keys.get(key).setBackground(new Background(
                 new BackgroundFill(new javafx.scene.paint.Color(
                         color.normalizedRedValue,
@@ -306,7 +306,7 @@ public class JavaFxVirtualKeyboard implements VirtualKeyboard {
     }
 
     @Override
-    public final VirtualKeyboard press(Key key) {
+    public final VirtualKeyboard press(KeyboardInput key) {
         this.keys.get(key).fire();
         return this;
     }

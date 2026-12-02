@@ -1,6 +1,6 @@
 package be.yildizgames.module.window.javafx.widget;
 
-import be.yildizgames.module.window.input.KeyboardListener;
+import be.yildizgames.common.input.KeyboardListener;
 import be.yildizgames.module.window.javafx.widget.experimental.JavaFxVirtualKeyboard;
 import be.yildizgames.module.window.widget.VerticalLayout;
 import be.yildizgames.module.window.widget.WindowCanvas;

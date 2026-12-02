@@ -35,7 +35,7 @@
   <url>https://engine.yildiz-games.be</url>
 
   <artifactId>module-window-javafx</artifactId>
-  <version>3.7.11-SNAPSHOT</version>
+  <version>3.8.0-SNAPSHOT</version>
 
   <parent>
     <groupId>be.yildiz-games</groupId>
@@ -59,7 +59,7 @@
     <dependency>
       <groupId>be.yildiz-games</groupId>
       <artifactId>module-window</artifactId>
-      <version>5.7.0</version>
+      <version>5.7.1-SNAPSHOT</version>
     </dependency>
     <dependency>
       <groupId>be.yildiz-games</groupId>
@@ -89,7 +89,7 @@
     <dependency>
       <groupId>org.controlsfx</groupId>
       <artifactId>controlsfx</artifactId>
-      <version>11.2.6</version>
+      <version>11.2.7</version>
       <exclusions>
         <exclusion>
             <groupId>org.openjfx</groupId>

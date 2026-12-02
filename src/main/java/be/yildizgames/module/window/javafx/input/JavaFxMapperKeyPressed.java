@@ -1,6 +1,6 @@
 package be.yildizgames.module.window.javafx.input;
 
-import be.yildizgames.module.window.input.KeyboardListener;
+import be.yildizgames.common.input.KeyboardListener;
 import javafx.event.EventHandler;
 import javafx.scene.input.KeyEvent;
 
@@ -15,10 +15,6 @@ public class JavaFxMapperKeyPressed implements EventHandler<KeyEvent> {
 
     @Override
     public final void handle(final KeyEvent keyEvent) {
-        if (keyEvent.getCode().isLetterKey() || keyEvent.getCode().isDigitKey() || keyEvent.getCode().isWhitespaceKey()) {
-            this.listener.keyPressed(keyEvent.getCode().getChar().charAt(0));
-        } else {
-            this.listener.specialKeyPressed(JavaFxKeyMapper.getFromCode(keyEvent.getCode()));
-        }
+        this.listener.keyPressed(JavaFxKeyMapper.getFromCode(keyEvent.getCode()));
     }
 }

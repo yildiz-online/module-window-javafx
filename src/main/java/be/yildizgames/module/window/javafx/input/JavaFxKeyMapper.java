@@ -24,7 +24,7 @@
 
 package be.yildizgames.module.window.javafx.input;
 
-import be.yildizgames.module.window.input.Key;
+import be.yildizgames.common.input.KeyboardInput;
 import javafx.scene.input.KeyCode;
 
 import java.util.EnumMap;
@@ -34,49 +34,74 @@ import java.util.EnumMap;
  */
 public class JavaFxKeyMapper {
 
-    private static final EnumMap<KeyCode, Key> mapping = new EnumMap<>(KeyCode.class);
-    private static final EnumMap<Key, KeyCode> reverse = new EnumMap<>(Key.class);
+    private static final EnumMap<KeyCode, KeyboardInput> mapping = new EnumMap<>(KeyCode.class);
+    private static final EnumMap<KeyboardInput, KeyCode> reverse = new EnumMap<>(KeyboardInput.class);
 
     static {
-        put(KeyCode.AT, Key.AT);
-        put(KeyCode.PERIOD, Key.PERIOD);
-        put(KeyCode.AMPERSAND, Key.AMPERSAND);
-        put(KeyCode.EQUALS, Key.EQUALS);
-        put(KeyCode.PLUS, Key.PLUS);
-        put(KeyCode.MINUS, Key.MINUS);
-        put(KeyCode.STAR, Key.STAR);
-        put(KeyCode.EXCLAMATION_MARK, Key.EXCLAMATION);
-        put(KeyCode.SLASH, Key.SLASH);
-        put(KeyCode.DOLLAR, Key.DOLLAR);
-        put(KeyCode.ENTER, Key.ENTER);
-        put(KeyCode.ESCAPE, Key.ESC);
-        put(KeyCode.BACK_SPACE, Key.BACK_SPACE);
-        put(KeyCode.DELETE, Key.DELETE);
-        put(KeyCode.UP, Key.UP);
-        put(KeyCode.DOWN, Key.DOWN);
-        put(KeyCode.LEFT, Key.LEFT);
-        put(KeyCode.RIGHT, Key.RIGHT);
-        put(KeyCode.ALT, Key.ALT);
-        put(KeyCode.CONTROL, Key.CTRL);
-        put(KeyCode.SHIFT, Key.SHIFT);
-        put(KeyCode.PAGE_UP, Key.PAGE_UP);
-        put(KeyCode.PAGE_DOWN, Key.PAGE_DOWN);
-        put(KeyCode.F1, Key.F1);
-        put(KeyCode.F2, Key.F2);
-        put(KeyCode.F3, Key.F3);
-        put(KeyCode.F4, Key.F4);
-        put(KeyCode.F5, Key.F5);
-        put(KeyCode.F6, Key.F6);
-        put(KeyCode.F7, Key.F7);
-        put(KeyCode.F8, Key.F8);
-        put(KeyCode.F9, Key.F9);
-        put(KeyCode.F10, Key.F10);
-        put(KeyCode.F11, Key.F11);
-        put(KeyCode.F12, Key.F12);
-
+        put(KeyCode.AT, KeyboardInput.AT);
+        put(KeyCode.PERIOD, KeyboardInput.PERIOD);
+        put(KeyCode.AMPERSAND, KeyboardInput.AMPERSAND);
+        put(KeyCode.EQUALS, KeyboardInput.EQUALS);
+        put(KeyCode.PLUS, KeyboardInput.PLUS);
+        put(KeyCode.MINUS, KeyboardInput.MINUS);
+        put(KeyCode.STAR, KeyboardInput.STAR);
+        put(KeyCode.EXCLAMATION_MARK, KeyboardInput.EXCLAMATION);
+        put(KeyCode.SLASH, KeyboardInput.SLASH);
+        put(KeyCode.DOLLAR, KeyboardInput.DOLLAR);
+        put(KeyCode.ENTER, KeyboardInput.ENTER);
+        put(KeyCode.ESCAPE, KeyboardInput.ESC);
+        put(KeyCode.BACK_SPACE, KeyboardInput.BACK_SPACE);
+        put(KeyCode.DELETE, KeyboardInput.DELETE);
+        put(KeyCode.UP, KeyboardInput.UP);
+        put(KeyCode.DOWN, KeyboardInput.DOWN);
+        put(KeyCode.LEFT, KeyboardInput.LEFT);
+        put(KeyCode.RIGHT, KeyboardInput.RIGHT);
+        put(KeyCode.ALT, KeyboardInput.ALT);
+        put(KeyCode.CONTROL, KeyboardInput.CTRL);
+        put(KeyCode.SHIFT, KeyboardInput.SHIFT);
+        put(KeyCode.PAGE_UP, KeyboardInput.PAGE_UP);
+        put(KeyCode.PAGE_DOWN, KeyboardInput.PAGE_DOWN);
+        put(KeyCode.F1, KeyboardInput.F1);
+        put(KeyCode.F2, KeyboardInput.F2);
+        put(KeyCode.F3, KeyboardInput.F3);
+        put(KeyCode.F4, KeyboardInput.F4);
+        put(KeyCode.F5, KeyboardInput.F5);
+        put(KeyCode.F6, KeyboardInput.F6);
+        put(KeyCode.F7, KeyboardInput.F7);
+        put(KeyCode.F8, KeyboardInput.F8);
+        put(KeyCode.F9, KeyboardInput.F9);
+        put(KeyCode.F10, KeyboardInput.F10);
+        put(KeyCode.F11, KeyboardInput.F11);
+        put(KeyCode.F12, KeyboardInput.F12);
+        put(KeyCode.A, KeyboardInput.A);
+        put(KeyCode.B, KeyboardInput.B);
+        put(KeyCode.C, KeyboardInput.C);
+        put(KeyCode.D, KeyboardInput.D);
+        put(KeyCode.E, KeyboardInput.E);
+        put(KeyCode.F, KeyboardInput.F);
+        put(KeyCode.G, KeyboardInput.G);
+        put(KeyCode.H, KeyboardInput.H);
+        put(KeyCode.I, KeyboardInput.I);
+        put(KeyCode.J, KeyboardInput.J);
+        put(KeyCode.K, KeyboardInput.K);
+        put(KeyCode.L, KeyboardInput.L);
+        put(KeyCode.M, KeyboardInput.M);
+        put(KeyCode.N, KeyboardInput.N);
+        put(KeyCode.O, KeyboardInput.O);
+        put(KeyCode.P, KeyboardInput.P);
+        put(KeyCode.Q, KeyboardInput.Q);
+        put(KeyCode.R, KeyboardInput.R);
+        put(KeyCode.S, KeyboardInput.S);
+        put(KeyCode.T, KeyboardInput.T);
+        put(KeyCode.U, KeyboardInput.U);
+        put(KeyCode.V, KeyboardInput.V);
+        put(KeyCode.W, KeyboardInput.W);
+        put(KeyCode.X, KeyboardInput.X);
+        put(KeyCode.Y, KeyboardInput.Y);
+        put(KeyCode.Z, KeyboardInput.Z);
     }
 
-    private static void put(KeyCode code, Key key) {
+    private static void put(KeyCode code, KeyboardInput key) {
         mapping.put(code, key);
         reverse.put(key, code);
     }
@@ -85,11 +110,11 @@ public class JavaFxKeyMapper {
 
     }
 
-    public static Key getFromCode(KeyCode code) {
+    public static KeyboardInput getFromCode(KeyCode code) {
         return mapping.get(code);
     }
 
-    public static KeyCode getFromKey(Key key) {
+    public static KeyCode getFromKey(KeyboardInput key) {
         return reverse.get(key);
     }
 }

@@ -27,7 +27,7 @@ package be.yildizgames.module.window.javafx.widget;
 import be.yildizgames.module.coordinates.Coordinates;
 import be.yildizgames.module.coordinates.Position;
 import be.yildizgames.module.coordinates.Size;
-import be.yildizgames.module.window.input.MouseLeftClickListener;
+import be.yildizgames.common.input.MouseListener;
 import be.yildizgames.module.window.javafx.input.JavaFxMapperMouseLeftClick;
 import be.yildizgames.module.window.widget.WindowButton;
 import be.yildizgames.module.window.widget.WindowButtonText;
@@ -108,7 +108,7 @@ class JavaFxButton extends JavaFxBaseWidget<JavaFxButton> implements WindowButto
     }
 
     @Override
-    public final WindowButton addMouseLeftClickListener(MouseLeftClickListener l) {
+    public final WindowButton addMouseLeftClickListener(MouseListener l) {
         this.button.setOnAction(new JavaFxMapperMouseLeftClick(l));
         return this;
     }

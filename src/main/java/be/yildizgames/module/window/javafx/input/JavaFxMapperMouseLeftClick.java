@@ -23,20 +23,20 @@
  */
 package be.yildizgames.module.window.javafx.input;
 
-import be.yildizgames.module.window.input.MouseLeftClickListener;
+import be.yildizgames.common.input.MouseListener;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 
 public class JavaFxMapperMouseLeftClick implements EventHandler<ActionEvent> {
 
-    private final MouseLeftClickListener listener;
+    private final MouseListener listener;
 
-    public JavaFxMapperMouseLeftClick(MouseLeftClickListener listener) {
+    public JavaFxMapperMouseLeftClick(MouseListener listener) {
         this.listener = listener;
     }
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        listener.click();
+        listener.clickLeft();
     }
 }
