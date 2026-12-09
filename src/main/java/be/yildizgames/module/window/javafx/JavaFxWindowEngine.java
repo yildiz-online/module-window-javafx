@@ -91,12 +91,12 @@ public class JavaFxWindowEngine implements BaseWindowEngine {
 
                     @Override
                     public void start(Stage stage) {
+                        rootStage = stage;
                         var factory = new JavaFxWindowShellFactory(imageProvider, loadingImage, stage);
                         for (RegisteredView view : views) {
                             view.build(factory);
                         }
                         started = true;
-                        rootStage = stage;
                     }
                 };
                 try {
